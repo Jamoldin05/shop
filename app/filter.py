@@ -1,6 +1,7 @@
 from .models import Product
 from django.shortcuts import render
 from django.db.models import Q
+from django.db.models import Avg
 
 
 
@@ -9,14 +10,20 @@ def filter_by(request,filter_type):
     products = Product.objects.all()
     if filter_type == 'expensive':
         products = products.order_by('-price')
-    else :
+    elif filter_type == 'cheap':
         products = products.order_by('price')
+    else:
+        products = products.order_by('-created_ad')
+
 
     context = {
         'products' : products
     }
 
     return render(request, 'app/home.html', context)
+
+
+
 
 
 def search(request):
@@ -31,6 +38,19 @@ def search(request):
     context = {
         'products' : products,
         'q' : q
+    }
+
+    return render(request, 'app/home.html', context)
+
+
+
+def rating(request):
+    products = Product.objects.annotate(
+        avg_rating=Avg('comments__rating')
+    ).order_by('-avg_rating')
+
+    context = {
+        'products' : products
     }
 
     return render(request, 'app/home.html', context)

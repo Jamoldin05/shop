@@ -1,6 +1,7 @@
 from django.contrib import admin
-from .models import Product, Category
+from .models import Product, Category, Order, Comment
 from import_export.admin import ImportExportActionModelAdmin
+
 
 
 class ProductInlines(admin.StackedInline):
@@ -31,10 +32,22 @@ class ProductAdmin(admin.ModelAdmin):
     search_fields = ['name']
 
 
-
-
     def is_stock(self,obj):
         return obj.stock > 0
     
     is_stock.boolen = True
 
+
+
+
+@admin.register(Order)
+class OrderAdmin(admin.ModelAdmin):
+    list_display = ['name','phone','quantity','product']
+    list_filter = ['quantity',]
+
+
+
+@admin.register(Comment)
+class CommentAdmin(admin.ModelAdmin):
+    list_display = ['name','message','rating']
+    list_filter = ['rating',]
