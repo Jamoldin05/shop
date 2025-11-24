@@ -1,9 +1,8 @@
 from django.shortcuts import render, get_object_or_404, redirect
-from .models import Product, Category, Order, Comment
-from django.http import JsonResponse
+from .models import Product, Category
 from .filter import filter_by
 from .form import FormModelOrder, FormModelComment
-from django.contrib import messages
+from django.db.models import Avg
 
 
 
@@ -14,6 +13,10 @@ def home(request,category_id = None):
         products = Product.objects.filter(category = category_id)
     else:
         products = Product.objects.all()
+
+
+    products = products.annotate(avg_rating=Avg('comments__rating'))
+
     
     context = {
         'categories':categories,
@@ -54,7 +57,7 @@ def order(request, pk):
             order = form.save(commit=False)
             order.product = product
             order.save()
-            # messages.success(request, 'Order successfully sent ✅')
+
             return redirect('app:detail', pk=product.id)
 
 
@@ -67,6 +70,8 @@ def order(request, pk):
     }
 
     return render(request, 'app/detail.html', context)
+
+
 
 
 
@@ -91,3 +96,6 @@ def comment(request, product_id):
     }
 
     return render(request, 'app/detail.html', context)
+
+
+

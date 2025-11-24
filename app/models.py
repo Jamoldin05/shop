@@ -53,6 +53,7 @@ class Product(Datebase):
 
 
 
+
 class Order(Datebase):
     name = models.CharField(max_length=255)
     phone = models.CharField(max_length=30)

@@ -12,6 +12,7 @@ class ProductInlines(admin.StackedInline):
 @admin.register(Category)
 class CategoryAdmin(ImportExportActionModelAdmin):
     list_display = ['id', 'title', 'count_products']
+    list_filter = ['title', 'created_ad']
 
     inlines = [
         ProductInlines

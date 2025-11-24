@@ -69,18 +69,27 @@
         <div class="col-12">
                 <div class="text-center">
                     <h2>Latest comments</h2>
-                </div>
+                    
                     {% for comment in comments %}
-                        <div class="media card p-4 mt-2">
-                            <div class="media-body">
-                            <h4>{{ comment.rating}}</h4>
-                            <h3 class="mt-0">{{comment.name}}</h3>
-                            {{comment.message}}
-                            </div>
-                        </div>
-                    {%endfor%}
+                    <div class="media card p-4 mt-2">
+                        <div class="media-body">
+                            <h4>
+                                {% for i in "12345" %}
+                                    {% if forloop.counter <= comment.rating %}
+                                        ⭐
+                                    {% else %}
+                                        ☆
+                                    {% endif %}
+                                {% endfor %}
+                            </h4>
 
-        </div>
+                            <h5 class="mt-0">{{ comment.name }}</h5>
+                            {{ comment.message }}
+                            <h6>{{ comment.created_ad }}</h6>
+                        </div>
+                    </div>
+                    {% endfor %}
+
 
  <div class="col-8 offset-2 mt-5">
             
@@ -123,7 +132,7 @@
 
                         <div class="form-group mb-3">
                             <label for="image-upload" class="img-label">Upload Image</label>
-                            <input type="file" id="image-upload" name="image" accept="image/*" required>
+                            <input type="file" id="image-upload" name="image" accept="image/*" >
                             <img id="preview-image" class="preview-img" src="#" alt="Preview..." style="display:none;">
                         </div>
 
@@ -188,10 +197,6 @@
                     <p>No related products found.</p>
                 {% endfor %}
             </div>
-
-
-
-
 
         </div>
     </div>
