@@ -1,6 +1,8 @@
 {% extends 'app/base/base.html' %}
 
 {% load static %}
+{% load i18n %}
+
 
 {% block title%}
     Detail
@@ -12,194 +14,185 @@
 <section class="py-5">
     <div class="container px-4 px-lg-5 my-5">
         <div class="row gx-4 gx-lg-5 align-items-center">
-            <div class="col-md-6"><img class="card-img-top mb-5 mb-md-0" src="{{product.image.url}}" alt="..." /></div>
             <div class="col-md-6">
-                <div class="small mb-1">Stock : {{product.stock}}</div>
-                <h1 class="display-5 fw-bolder">{{product.name}}</h1>
+                <img class="card-img-top mb-5 mb-md-0" src="{{ product.image.url }}" alt="{{ product.name }}" />
+            </div>
+            <div class="col-md-6">
+                <div class="small mb-1">{% trans "Stock" %} : {{ product.stock }}</div>
+                <h1 class="display-5 fw-bolder">{{ product.name }}</h1>
                 <div class="fs-5 mb-5">
-                    {% if product.discount > 0%}
-                        <span class="text-decoration-line-through">$ {{product.price}}</span>
-                        <span>$ {{product.discount_price}}</span>
-                    {%else%}
-                        $ {{product.price}}
-                    {%endif%}
+                    {% if product.discount > 0 %}
+                        <span class="text-decoration-line-through">$ {{ product.price }}</span>
+                        <span>$ {{ product.discount_price }}</span>
+                    {% else %}
+                        $ {{ product.price }}
+                    {% endif %}
                 </div>
-                <p class="lead">{{product.description}}</p>
+                <p class="lead">{{ product.description }}</p>
                 <div class="d-flex">
                     <form method="post" action="{% url 'app:order' product.id %}">
-                        {%csrf_token%}
+                        {% csrf_token %}
                         <div class="form-group">
-                            <h2>Place an order</h2>
+                            <h2>{% trans "Place an order" %}</h2>
                         </div>
                         <div class="form-group mb-3">
-                            <label for="formGroupExampleInput">Your name</label>
-                            <input type="text" name="name" class="form-control"  placeholder="Your name">
+                            <label for="formGroupExampleInput">{% trans "Your name" %}</label>
+                            <input type="text" name="name" class="form-control" placeholder="{% trans "Your name" %}">
                         </div>
                         <div class="form-group mb-3">
-                            <label for="formGroupExampleInput2">Your phone</label>
-                            <input type="text" name="phone" class="form-control" placeholder="Your phone">
-                        </div>
-
-                        <div class="form-group mb-3">
-                            <label for="formGroupExampleInput2">Quantity</label>
-                            <input type="number" name="qauntity" class="form-control" placeholder="Quantity">
+                            <label for="formGroupExampleInput2">{% trans "Your phone" %}</label>
+                            <input type="text" name="phone" class="form-control" placeholder="{% trans "Your phone" %}">
                         </div>
 
                         
                         <div class="form-group mb-3">
-                        
-                        <input type="submit" class="btn btn-success" value="Send">
+                            <label for="formGroupExampleInput2">{% trans "Quantity" %}</label>
+                            <input type="number" name="qauntity" class="form-control" placeholder="{% trans "Quantity" %}">
                         </div>
-                            <!-- {% if messages %}
-                            {% for message in messages %}
-                                <div class="message">{{ message }}</div>
-                            {% endfor %}
-                        {% endif %} -->
+
+
+                        <div class="form-group mb-3">
+                            <input type="submit" class="btn btn-success" value="{% trans "Send" %}">
+                        </div>
+
                     </form>
-                                
-                    
+
+
                 </div>
             </div>
         </div>
     </div>
 </section>
 
+<!-- Comments section -->
 <div class="container mt-4 mb-4">
     <div class="row">
         <div class="col-12">
-                <div class="text-center">
-                    <h2>Latest comments</h2>
-                    
-                    {% for comment in comments %}
-                    <div class="media card p-4 mt-2">
-                        <div class="media-body">
-                            <h4>
-                                {% for i in "12345" %}
-                                    {% if forloop.counter <= comment.rating %}
-                                        ⭐
-                                    {% else %}
-                                        ☆
-                                    {% endif %}
-                                {% endfor %}
-                            </h4>
-
-                            <h5 class="mt-0">{{ comment.name }}</h5>
-                            {{ comment.message }}
-                            <h6>{{ comment.created_ad }}</h6>
-                        </div>
+            <div class="text-center">
+                <h2>{% trans "Latest comments" %}</h2>
+                {% for comment in comments %}
+                <div class="media card p-4 mt-2">
+                    <div class="media-body">
+                        <h4>
+                            {% for i in "12345" %}
+                                {% if forloop.counter <= comment.rating %}
+                                    ⭐
+                                {% else %}
+                                    ☆
+                                {% endif %}
+                            {% endfor %}
+                        </h4>
+                        <h5 class="mt-0">{{ comment.name }}</h5>
+                        {{ comment.message }}
+                        <h6>{{ comment.created_ad }}</h6>
                     </div>
-                    {% endfor %}
-
-
- <div class="col-8 offset-2 mt-5">
-            
-            <div class=" p-5">
-                <div class="text-center">
-                    <h3>Add Comment</h3>
                 </div>
-                    <form method="post" enctype="multipart/form-data" action="{% url 'app:comments' product.id%}">
-                        {%csrf_token%}
+                {% endfor %}
+            </div>
+
+            <div class="col-8 offset-2 mt-5">
+                <div class="p-5">
+                    <div class="text-center">
+                        <h3>{% trans "Add Comment" %}</h3>
+                    </div>
+                    <form method="post" enctype="multipart/form-data" action="{% url 'app:comments' product.id %}">
+                        {% csrf_token %}
                         <div class="form-group mb-3">
-                          <label for="rating">Select Rating:</label>
+                            <label for="rating">{% trans "Select Rating" %}:</label>
                             <select name="rating" id="rating" class="rating-select" required>
-                                <option value="">...</option>
-                                <option value="1">    ⭐ 1</option>
-                                <option value="2">   ⭐⭐ 2</option>
-                                <option value="3">  ⭐⭐⭐ 3</option>
-                                <option value="4"> ⭐⭐⭐⭐ 4</option>
+                                <option value="">{% trans "..." %}</option>
+                                <option value="1">⭐ 1</option>
+                                <option value="2">⭐⭐ 2</option>
+                                <option value="3">⭐⭐⭐ 3</option>
+                                <option value="4">⭐⭐⭐⭐ 4</option>
                                 <option value="5">⭐⭐⭐⭐⭐ 5</option>
                             </select>
                         </div>
 
 
                         <div class="form-group mb-3">
-                          <label for="formGroupExampleInput">Your name</label>
-                          <input type="text" class="form-control" name="name" placeholder="Your name">
+                            <label for="formGroupExampleInput">{% trans "Your name" %}</label>
+                            <input type="text" class="form-control" name="name" placeholder="{% trans "Your name" %}">
                         </div>
 
 
                         <div class="form-group mb-3">
-                          <label for="formGroupExampleInput2">Your email</label>
-                          <input type="email" name="email" class="form-control" placeholder="Your email">
+                            <label for="formGroupExampleInput2">{% trans "Your email" %}</label>
+                            <input type="email" name="email" class="form-control" placeholder="{% trans "Your email" %}">
                         </div>
 
 
                         <div class="form-group mb-3">
-                            <label for="formGroupExampleInput2">Your comment</label>
-                            <textarea name="message" class="form-control" id="" cols="30" rows="10"></textarea>
-                          </div>
-
-
-                        <div class="form-group mb-3">
-                            <label for="image-upload" class="img-label">Upload Image</label>
-                            <input type="file" id="image-upload" name="image" accept="image/*" >
-                            <img id="preview-image" class="preview-img" src="#" alt="Preview..." style="display:none;">
+                            <label for="formGroupExampleInput2">{% trans "Your comment" %}</label>
+                            <textarea name="message" class="form-control" cols="30" rows="10"></textarea>
                         </div>
-
-                          <div class="form-group mb-3">
-                            <input type="submit" class="btn btn-success" value="Send">
-                          </div>
+                        <div class="form-group mb-3">
+                            <label for="image-upload" class="img-label">{% trans "Upload Image" %}</label>
+                            <input type="file" id="image-upload" name="image" accept="image/*">
+                            <img id="preview-image" class="preview-img" src="#" alt="{% trans "Preview..." %}" style="display:none;">
+                        </div>
+                        <div class="form-group mb-3">
+                            <input type="submit" class="btn btn-success" value="{% trans "Send" %}">
+                        </div>
                     </form>
+                </div>
             </div>
-                
+
         </div>
     </div>
 </div>
-<!-- Related items section-->
+
+<!-- Related items section -->
 <section class="py-5 bg-light">
     <div class="container px-4 px-lg-5 mt-5">
-        <h2 class="fw-bolder mb-4">Related products</h2>
-        <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
-            <div class="row"></div>
-                {% for related in related_products %}
-                    <div class="col mb-5">
-                        <div class="card h-100 position-relative">
+        <h2 class="fw-bolder mb-4 text-center">{% trans "Related products" %}</h2>
+        <div class="row gx-4 gx-lg-6 row-cols-2 row-cols-md-6 row-cols-xl-4 justify-content-center">
+            {% for related in related_products %}
+            <div class="col mb-3">
+                <div class="card h-100 position-relative">
 
-                            {% if related.discount_price %}
-                                <span class="badge bg-dark text-white position-absolute" 
-                                    style="top: 10px; right: 10px;">SALE</span>
-                            {% endif %}
+                    {% if related.discount_price %}
+                    <span class="badge bg-dark text-white position-absolute" style="top: 10px; right: 10px;">{% trans "SALE" %}</span>
+                    {% endif %}
 
-                            <!-- Product image -->
-                            <img class="card-img-top" src="{{ related.image.url }}" alt="{{ related.name }}" />
+                    <!-- Product image -->
+                    <img class="card-img-top" src="{{ related.image.url }}" alt="{{ related.name }}" />
 
-                            <!-- Product details -->
-                            <div class="card-body p-4">
-                                <div class="text-center">
-                                    <!-- Product name -->
-                                    <h5 class="fw-bolder">{{ related.name }}</h5>
-
-                                    <!-- Pricing -->
-                                    {% if related.discount_price %}
-                                        <span class="text-muted text-decoration-line-through">
-                                            ${{ related.price }}
-                                        </span>
-                                        ${{ related.discount_price }}
-                                    {% else %}
-                                        ${{ related.price }}
-                                    {% endif %}
-                                </div>
-                            </div>
-
-                            <!-- Product actions -->
-                            <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
-                                <div class="text-center">
-                                    <a class="btn btn-outline-dark mt-auto" 
-                                    href="{% url 'app:detail' related.id %}">
-                                        View product
-                                    </a>
-                                </div>
-                            </div>
-
-                        </div>
+                    <!-- Product details -->
+                    <div class="card-body p-4 text-center">
+                        <h5 class="fw-bolder">{{ related.name }}</h5>
+                        {% if related.discount_price %}
+                        <span class="text-muted text-decoration-line-through">${{ related.price }}</span>
+                        ${{ related.discount_price }}
+                        {% else %}
+                        ${{ related.price }}
+                        {% endif %}
                     </div>
-                {% empty %}
-                    <p>No related products found.</p>
-                {% endfor %}
-            </div>
 
+                    <!-- Product actions -->
+                    <div class="card-footer p-4 pt-0 border-top-0 bg-transparent text-center">
+                        <a class="btn btn-outline-dark mt-auto" href="{% url 'app:detail' related.id %}">
+                            {% trans "View product" %}
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+            {% empty %}
+            <p>{% trans "No related products found." %}</p>
+            {% endfor %}
         </div>
     </div>
 </section>
 
+
+<style>
+body {
+    background-color:#cce6ff; 
+}
+</style>
+
+
 {% endblock %}
+
+

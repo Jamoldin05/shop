@@ -35,7 +35,7 @@ def detail(request,product_id):
     comments = product.comments.filter(is_handle=False)
     related_products = Product.objects.filter(
     category=product.category
-).exclude(id=product.id).order_by('-created_ad')[:4]
+).exclude(id=product.id).order_by('-created_ad')[:6]
     
     context = {
         'product' : product,

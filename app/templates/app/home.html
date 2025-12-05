@@ -1,6 +1,8 @@
 {% extends 'app/base/base.html' %}
 
 {% load static %}
+{% load i18n %}
+
 
 {% block title%}
     Home
@@ -12,50 +14,57 @@
 <header class="bg-dark py-5">
     <div class="container px-4 px-lg-5 my-5">
         <div class="text-center text-white">
-            <h1 class="display-4 fw-bolder">Shop with template </h1>
-            <p class="lead fw-normal text-white-50 mb-0">With this shop homepage template</p>
+            <h1 class="display-4 fw-bolder">{% trans "Shop with template" %}</h1>
+            <p class="lead fw-normal text-white-50 mb-0">{% trans "With this shop homepage template" %}</p>
         </div>
     </div>
 </header>
-<!-- Section-->
 
+<!-- Section-->
+ 
 <div class="container mt-5">
     <div class="text-left">
-        <h3>You may like</h3>
+        <h3>{% trans "You may like" %}</h3>
     </div>
     <div class="row">
         <div class="col-1">
-            <a class="btn btn-outline-dark mt-auto" href="{% url 'app:filter' 'sale' %}"> Sale </a>
+            <a class="btn btn-outline-dark mt-auto" href="{% url 'app:filter' 'sale' %}">{% trans "Sale" %}</a>
         </div>
 
         <div class="col-1">
-            <a class="btn btn-outline-dark mt-auto" href="{% url 'app:filter' 'expensive' %}"> Expensive </a>
+            <a class="btn btn-outline-dark mt-auto" href="{% url 'app:filter' 'expensive' %}">{% trans "Expensive" %}</a>
         </div>
 
         <div class="col-1">
-            <a class="btn btn-outline-dark mt-auto" href="{% url 'app:filter' 'cheap' %}"> Cheap </a>
+            <a class="btn btn-outline-dark mt-auto" href="{% url 'app:filter' 'cheap' %}">{% trans "Cheap" %}</a>
         </div>
 
         <div class="col-1">
-            <a class="btn btn-outline-dark mt-auto" href="{% url 'app:rating' %}"> Rating </a>
+            <a class="btn btn-outline-dark mt-auto" href="{% url 'app:rating' %}">{% trans "Rating" %}</a>
         </div>
 
     </div>
 </div>
+
 <section class="py-5">
     <div class="container px-4 px-lg-5 mt-5">
         <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
             {% for product in products %}
             <div class="col mb-5">
-                <div class="card h-100">
+                <div class="card h-100 product-card">
 
                     <!-- Sale badge -->
                     {% if product.discount > 0 %}
-                        <div class="badge bg-dark text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sale</div>
+                        <div class="badge bg-dark text-white position-absolute" style="top: 0.5rem; right: 0.5rem">{% trans "Sale" %}</div>
                     {% endif %}
 
                     <!-- Product image -->
-                    <img class="card-img-top" src="{{ product.image.url }}" alt="{{ product.name }}" />
+                    <div class="product-image-wrapper">
+                        <img class="card-img-top product-image" src="{{ product.image.url }}" alt="{{ product.name }}" />
+                        <div class="product-hover-overlay">
+                            <a href="{% url 'app:detail' product.id %}" class="btn btn-dark">{% trans "View Product" %}</a>
+                        </div>
+                    </div>
 
                     <!-- Product details -->
                     <div class="card-body p-4">
@@ -84,13 +93,6 @@
                         </div>
                     </div>
 
-                    <!-- Product actions -->
-                    <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
-                        <div class="text-center">
-                            <a class="btn btn-outline-dark mt-auto" href="{% url 'app:detail' product.id %}">View product</a>
-                        </div>
-                    </div>
-
                 </div>
             </div>
             {% endfor %}
@@ -98,5 +100,58 @@
         </div>
     </div>
 </section>
+
+
+<!-- Custom CSS -->
+<style>
+.product-card {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Rasmlarni bir xil hajm va markazlash */
+.product-image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 250px; /* Shu yerda rasm balandligini bir xil qilamiz */
+    overflow: hidden;
+}
+
+.product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Rasmni kesmasdan to‘ldirish */
+    transition: transform 0.3s ease;
+}
+
+/* Hover effekti */
+.product-image-wrapper:hover .product-image {
+    transform: scale(1.1); /* Rasm kattalashadi */
+}
+
+/* Hover overlay */
+.product-hover-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.product-image-wrapper:hover .product-hover-overlay {
+    opacity: 1;
+}
+
+.product-hover-overlay .btn {
+    opacity: 1;
+}
+</style>
+
 
 {% endblock %}

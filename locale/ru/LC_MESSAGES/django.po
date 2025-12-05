@@ -1,0 +1,161 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-12-05 15:05+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
+"(n%100>=11 && n%100<=14)? 2 : 3);\n"
+#: .\app\templates\app\base\base.html:24
+msgid "Shop"
+msgstr "Магазин"
+
+#: .\app\templates\app\base\base.html:28
+msgid "Home"
+msgstr "Главная"
+
+#: .\app\templates\app\base\base.html:29
+msgid "About Sale"
+msgstr "О скидках"
+
+#: .\app\templates\app\base\base.html:31
+msgid "categories"
+msgstr "Категории"
+
+#: .\app\templates\app\base\base.html:33
+msgid "All products"
+msgstr "Все товары"
+
+#: .\app\templates\app\base\base.html:51
+msgid "Search"
+msgstr "Поиск"
+
+#: .\app\templates\app\base\base.html:61
+msgid "Language"
+msgstr "Язык"
+
+#: .\app\templates\app\base\base.html:90
+msgid "Copyright"
+msgstr "Авторские права"
+
+#: .\app\templates\app\base\base.html:90
+msgid "Shop in 2025"
+msgstr "Магазин 2025"
+
+#: .\app\templates\app\detail.html:19
+msgid "Stock"
+msgstr "В наличии"
+
+#: .\app\templates\app\detail.html:34
+msgid "Place an order"
+msgstr "Оформить заказ"
+
+#: .\app\templates\app\detail.html:37 .\app\templates\app\detail.html:38
+#: .\app\templates\app\detail.html:112 .\app\templates\app\detail.html:113
+msgid "Your name"
+msgstr "Ваше имя"
+
+#: .\app\templates\app\detail.html:41 .\app\templates\app\detail.html:42
+msgid "Your phone"
+msgstr "Ваш телефон"
+
+#: .\app\templates\app\detail.html:47 .\app\templates\app\detail.html:48
+msgid "Quantity"
+msgstr "Количество"
+
+#: .\app\templates\app\detail.html:53 .\app\templates\app\detail.html:133
+msgid "Send"
+msgstr "Отправить"
+
+#: .\app\templates\app\detail.html:70
+msgid "Latest comments"
+msgstr "Последние комментарии"
+
+#: .\app\templates\app\detail.html:94
+msgid "Add Comment"
+msgstr "Добавить комментарий"
+
+#: .\app\templates\app\detail.html:99
+msgid "Select Rating"
+msgstr "Выберите рейтинг"
+
+#: .\app\templates\app\detail.html:101
+msgid "..."
+msgstr "..."
+
+#: .\app\templates\app\detail.html:118 .\app\templates\app\detail.html:119
+msgid "Your email"
+msgstr "Ваш email"
+
+#: .\app\templates\app\detail.html:124
+msgid "Your comment"
+msgstr "Ваш комментарий"
+
+#: .\app\templates\app\detail.html:128
+msgid "Upload Image"
+msgstr "Загрузить изображение"
+
+#: .\app\templates\app\detail.html:130
+msgid "Preview..."
+msgstr "Предпросмотр..."
+
+#: .\app\templates\app\detail.html:146
+msgid "Related products"
+msgstr "Похожие товары"
+
+#: .\app\templates\app\detail.html:153
+msgid "SALE"
+msgstr "СКИДКА"
+
+#: .\app\templates\app\detail.html:173
+msgid "View product"
+msgstr "Посмотреть товар"
+
+#: .\app\templates\app\detail.html:180
+msgid "No related products found."
+msgstr "Похожие товары не найдены."
+
+#: .\app\templates\app\home.html:15
+msgid "Shop with template"
+msgstr "Магазин с шаблоном"
+
+#: .\app\templates\app\home.html:16
+msgid "With this shop homepage template"
+msgstr "С этим шаблоном главной страницы магазина"
+
+#: .\app\templates\app\home.html:25
+msgid "You may like"
+msgstr "Вам может понравиться"
+
+#: .\app\templates\app\home.html:29 .\app\templates\app\home.html:56
+msgid "Sale"
+msgstr "Скидка"
+
+#: .\app\templates\app\home.html:33
+msgid "Expensive"
+msgstr "Дорого"
+
+#: .\app\templates\app\home.html:37
+msgid "Cheap"
+msgstr "Дешево"
+
+#: .\app\templates\app\home.html:41
+msgid "Rating"
+msgstr "Рейтинг"
+
+#: .\app\templates\app\home.html:63
+msgid "View Product"
+msgstr "Посмотреть товар"
